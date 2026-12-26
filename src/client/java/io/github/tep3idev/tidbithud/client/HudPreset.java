@@ -14,8 +14,9 @@ import io.github.tep3idev.tidbithud.TextScale;
 
 /**
  * 設定画面の「プリセット」。押すと、パーツの一覧がそのプリセットの組み合わせに丸ごと置き換わる
- * （そのあとパーツのタブで自由に直せる。直すと「適用中」は外れる）。文字の色・フォント・背景・端からの距離は変えない。
- * 「適用中」は、表示中のパーツの組み合わせ（順番も）が同じかどうかで判定する。
+ * （そのあとパーツのタブで自由に直せる。直すと「適用中」は外れる）。文字だけ・1 行に敷く板はオフにする
+ * （プリセットの「文字だけ」が板つきにならないように）。文字の色・フォント・板の濃さ・端からの距離は変えない。
+ * 「適用中」は、表示中のパーツの組み合わせ（順番も）と、文字だけ・1 行の板の有無が同じかどうかで判定する。
  */
 public enum HudPreset {
 	/** 初期状態: 新しい設定の既定と同じ組み合わせ（{@link HudParts#defaults()}）。左上に座標と時刻を文字だけで。 */
@@ -82,7 +83,7 @@ public enum HudPreset {
 	}
 
 	/**
-	 * パーツの一覧をこのプリセットに置き換える。大きさは、いまの GUI スケールで「少しにじむ」値（85% など）なら、
+	 * パーツの一覧をこのプリセットに置き換え、文字だけ・1 行の板をオフにする。大きさは、いまの GUI スケールで「少しにじむ」値（85% など）なら、
 	 * 近い（{@link TextScale#SNAP_MAX_SHIFT} % 以内の）くっきりの値に寄せる。
 	 */
 	public void apply(TidbitHudConfig config) {
@@ -96,11 +97,17 @@ public enum HudPreset {
 			part.sizePercent = TextScale.snapToCrisp(part.sizePercent, guiScale, TextScale.SNAP_MAX_SHIFT);
 		}
 		config.parts = parts;
+		config.background.enabled = false;
 	}
 
 	/** いまの設定がこのプリセットと同じか（表示中のパーツの組み合わせ・順番・見た目・大きさ・置き場所・切り替え）。 */
 	public boolean matches(TidbitHudConfig config) {
+		List<HudPart> parts = parts(config);
+		if (config.background.enabled && HudParts.enabledOnly(parts).stream().anyMatch(part -> part.look != PartLook.CARD)) {
+			// 文字だけ・1 行に板が敷いてあると、プリセットの見た目と違う（カードだけのプリセットには効かない）
+			return false;
+		}
 		// 大きさは、適用したときの GUI スケールで寄せた分（apply）の違いを許す
-		return HudParts.sameEnabled(config.parts, parts(config), TextScale.SNAP_MAX_SHIFT);
+		return HudParts.sameEnabled(config.parts, parts, TextScale.SNAP_MAX_SHIFT);
 	}
 }

@@ -210,6 +210,16 @@ public class TidbitHudPartsScreenshotTest implements FabricClientGameTest {
 		check(!new Gson().toJson(plain).contains("plainAxes"), "plainAxes が保存される");
 		TidbitHudConfig colored = load("{\"schema\": 5, \"text\": {\"plainAxes\": false}, \"parts\": [{\"kind\": \"COORDS\"}]}");
 		check(colored.text.plainAxes == null && colored.parts.get(0).options.isEmpty(), "false は何も入れない");
+		// 段 2 の設定（真っ白の文字・板つき）を引き継いでも、文字は今の白、プリセットは板なしになる
+		TidbitHudConfig first = load("""
+				{"enabled": true, "lines": {"coordinates": true, "facing": true, "biome": true, "time": true, "fps": true},
+				  "position": {"corner": "TOP_LEFT", "offsetX": 2, "offsetY": 2},
+				  "text": {"color": 16777215, "shadow": true}, "background": {"enabled": true, "opacity": 40}}
+				""");
+		check(first.text.color == new TidbitHudConfig().text.color, "段 2 の白が今の白にならない");
+		check(first.background.enabled, "段 2 の板の設定は引き継ぐ");
+		HudPreset.DEFAULT.apply(first, ShotSupport.GUI_SCALE);
+		check(!first.background.enabled && HudPreset.DEFAULT.matches(first), "プリセットで板がオフにならない");
 		System.out.println("old config check ok");
 	}
 
@@ -226,6 +236,16 @@ public class TidbitHudPartsScreenshotTest implements FabricClientGameTest {
 			for (HudPreset other : HudPreset.values()) {
 				check(other.matches(config) == (other == preset), "適用中の判定: " + preset + " / " + other);
 			}
+		}
+		// 文字だけ・1 行の板: プリセットを押すとオフになり、オンにすると適用中が外れる（カードだけのプリセットは外れない）
+		for (HudPreset preset : HudPreset.values()) {
+			config.background.enabled = true;
+			preset.apply(config, ShotSupport.GUI_SCALE);
+			check(!config.background.enabled, "板がオフにならない: " + preset);
+			config.background.enabled = true;
+			boolean cardsOnly = preset == HudPreset.CARDS || preset == HudPreset.FIELD || preset == HudPreset.BUILD;
+			check(preset.matches(config) == cardsOnly, "板をオンにしたときの適用中の判定: " + preset);
+			config.background.enabled = false;
 		}
 		// 時計: リアル / ゲーム内（既定はゲーム内）
 		config.slowLifeClock = SlowLifeClock.REAL;

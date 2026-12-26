@@ -19,7 +19,7 @@ A Minecraft HUD mod (Fabric, client-side) that shows coordinates, facing, biome,
 
 ## Presets
 
-Click a preset on the Presets tab to replace all parts at once. You can fine-tune each part afterwards, and save the result as [your own preset](#presets-1).
+Click a preset on the Presets tab to replace all parts at once (the plate behind text-only and one-line parts is turned off; text color and font stay as they are). You can fine-tune each part afterwards, and save the result as [your own preset](#presets-1).
 
 | Preset | What it shows |
 | --- | --- |

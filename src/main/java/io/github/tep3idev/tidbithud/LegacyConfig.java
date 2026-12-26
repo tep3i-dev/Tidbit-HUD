@@ -78,6 +78,16 @@ public final class LegacyConfig {
 		public Map<String, Integer> itemSizes;
 	}
 
+	/** 段 4 の途中までの文字の色の既定（白）。 */
+	static final int OLD_WHITE = 0xFFFFFF;
+	/** 今の文字の色の既定（設定画面の「白」）。 */
+	static final int WHITE = 0xE8E8E8;
+
+	/** 文字の色。段 4 まで（schema 0）の既定の白は、今の「白」に読み替える（そのままだとカスタムの色として扱われる）。 */
+	public static int textColor(int schema, int rgb) {
+		return schema < 1 && rgb == OLD_WHITE ? WHITE : rgb;
+	}
+
 	/** 変換の入力。 */
 	public record Input(
 			/** 設定の形の版（0 = 段 4 まで。段 4 までは時刻の行が日没まで・夜明けまでも出していた）。 */

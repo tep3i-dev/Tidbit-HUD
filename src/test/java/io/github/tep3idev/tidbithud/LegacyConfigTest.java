@@ -387,6 +387,14 @@ class LegacyConfigTest {
 	}
 
 	@Test
+	void 段4までの既定の白だけを今の白に読み替える() {
+		assertEquals(0xE8E8E8, LegacyConfig.textColor(0, 0xFFFFFF));
+		assertEquals(0xE6C35C, LegacyConfig.textColor(0, 0xE6C35C));
+		// 今の版で選んだ真っ白はカスタムの色なので残す
+		assertEquals(0xFFFFFF, LegacyConfig.textColor(6, 0xFFFFFF));
+	}
+
+	@Test
 	void 壊れた入力でも落ちない() {
 		Split broken = LegacyConfig.splitOf(Map.of("COORDINATES", "NOWHERE"), Map.of("TOP_LEFT", new Spot(null, -5)),
 				Map.of("FOO", 10));

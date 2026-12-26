@@ -199,7 +199,7 @@ public class TidbitHudConfig implements ConfigData {
 		if (text.font == null) {
 			text.font = FontChoice.PMPLUS10;
 		}
-		text.color = LookRanges.rgb(text.color);
+		text.color = LegacyConfig.textColor(schema, LookRanges.rgb(text.color));
 		if (text.customColor != null) {
 			text.customColor = LookRanges.rgb(text.customColor);
 		}
