@@ -20,6 +20,11 @@ repositories {
 	// for more information about repositories.
 }
 
+// jar の名前に対応するローダーと Minecraft の版を入れる（例: tidbithud-fabric-mc26.4.1-1.0.0.jar）
+base {
+	archivesName = "${project.name}-fabric-mc${project.minecraft_version}"
+}
+
 loom {
 	splitEnvironmentSourceSets()
 
@@ -134,6 +139,50 @@ jar {
 	from("LICENSE") {
 		rename { "${it}_$projectName"}
 	}
+}
+
+// 対応バージョンの表を build/libs/COMPATIBILITY.md に書く。Actions の概要と Release の説明にも使う。
+// 必要な版は fabric.mod.json の depends、ビルドに使った版は gradle.properties から取る
+def compatibilityFile = layout.buildDirectory.file('libs/COMPATIBILITY.md')
+def compatibilityText = {
+	def depends = new groovy.json.JsonSlurper().parseText(
+			providers.fileContents(layout.projectDirectory.file('src/main/resources/fabric.mod.json')).asText.get()
+	).depends
+	def minecraft = project.minecraft_version
+	if (depends.minecraft != "~${minecraft}".toString()) {
+		throw new GradleException("fabric.mod.json の minecraft（${depends.minecraft}）と gradle.properties の minecraft_version（${minecraft}）が合わない")
+	}
+	def need = { String id -> depends[id] == '*' ? "for Minecraft ${minecraft}" : depends[id].replaceFirst('^>=(.+)$', '$1+') }
+	def series = minecraft.tokenize('.').take(2).join('.')
+	return [
+		"## Tidbit HUD ${project.version} — Minecraft ${minecraft} / Fabric",
+		'',
+		'| | Required / 必要な版 | Built with / ビルドに使った版 |',
+		'| --- | --- | --- |',
+		"| Minecraft (Java Edition) | ${minecraft} | ${minecraft} |",
+		"| Fabric Loader | ${need('fabricloader')} | ${project.loader_version} |",
+		"| Fabric API | ${need('fabric-api')} | ${project.fabric_api_version} |",
+		"| Cloth Config API | ${need('cloth-config')} | ${project.cloth_config_version} |",
+		"| Java | ${need('java')} | ${java.targetCompatibility.majorVersion} |",
+		"| Mod Menu (optional / 任意) | for Minecraft ${minecraft} | ${project.modmenu_version} |",
+		'',
+		"- Client-side only. Forge and NeoForge are not supported. Later ${series}.x versions are not blocked, but not tested.",
+		"- クライアント専用です。Forge・NeoForge には対応していません。${series}.x のこれより新しい版でも読み込まれますが、動作は確かめていません。",
+		''
+	].join('\n')
+}.call()
+
+def writeCompatibility = tasks.register('writeCompatibility') {
+	description = '対応バージョンの表を build/libs/COMPATIBILITY.md に書く'
+	inputs.property 'text', compatibilityText
+	outputs.file compatibilityFile
+	doLast {
+		compatibilityFile.get().asFile.setText(compatibilityText, 'UTF-8')
+	}
+}
+
+tasks.named('assemble') {
+	dependsOn writeCompatibility
 }
 
 // configure the maven publication

@@ -23,8 +23,15 @@ jobs:
         run: chmod +x ./gradlew
       - name: build
         run: ./gradlew build
+      # 対応する Minecraft と Fabric の版を、実行の概要と生成物の名前に出す
+      - name: describe build
+        id: describe
+        run: |
+          cat build/libs/COMPATIBILITY.md >> "$GITHUB_STEP_SUMMARY"
+          jar=$(basename "$(ls build/libs/*.jar | grep -v -- '-sources\.jar$')" .jar)
+          echo "name=$jar" >> "$GITHUB_OUTPUT"
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: Artifacts
+          name: ${{ steps.describe.outputs.name }}
           path: build/libs/

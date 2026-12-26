@@ -86,18 +86,22 @@ You can rebind them under Options → Controls → Key Binds, in the Tidbit HUD 
 
 ## Installation
 
-Requirements:
+Requirements (Tidbit HUD 1.0.0):
 
-- Minecraft 26.4.1
-- [Fabric Loader](https://fabricmc.net/) 0.20.1 or newer
-- [Fabric API](https://modrinth.com/mod/fabric-api)
-- [Cloth Config API](https://modrinth.com/mod/cloth-config) 26.4 or newer
-- Java 25
-- (Optional) [Mod Menu](https://modrinth.com/mod/modmenu), to open the settings from the mod list
+| | Required | Built with |
+| --- | --- | --- |
+| Minecraft (Java Edition) | 26.4.1 | 26.4.1 |
+| [Fabric Loader](https://fabricmc.net/) | 0.20.1 or newer | 0.20.1 |
+| [Fabric API](https://modrinth.com/mod/fabric-api) | for Minecraft 26.4.1 | 0.170.0+26.4.1 |
+| [Cloth Config API](https://modrinth.com/mod/cloth-config) | 26.4 or newer | 26.4.173 |
+| Java | 25 or newer | 25 |
+| (Optional) [Mod Menu](https://modrinth.com/mod/modmenu), to open the settings from the mod list | for Minecraft 26.4.1 | 22.0.0-rc.2 |
 
-There is no released build yet, so build it from source for now: run `./gradlew build` with JDK 25, and you will find `tidbithud-<version>.jar` in `build/libs/`.
+Forge and NeoForge are not supported.
 
-Put the Tidbit HUD jar (the one without `-sources`) into your `.minecraft/mods` folder together with the mods above. Tidbit HUD is client-side only, so servers don't need it.
+Download the jar that matches your Minecraft version from [Releases](https://github.com/tep3i-dev/Tidbit-HUD/releases). Files are named `tidbithud-fabric-mc<Minecraft version>-<mod version>.jar` (for example, `tidbithud-fabric-mc26.4.1-1.0.0.jar`).
+
+Put the Tidbit HUD jar into your `.minecraft/mods` folder together with the mods above. Tidbit HUD is client-side only, so servers don't need it.
 
 Settings are saved to `.minecraft/config/tidbithud.json`.
 
@@ -106,7 +110,7 @@ Settings are saved to `.minecraft/config/tidbithud.json`.
 - Based on FabricMC/fabric-example-mod (26.4 branch)
 - Builds with JDK 25 (`gradle/gradle-daemon-jvm.properties` runs Gradle on Java 25)
 - Run: `./gradlew runClient` (Mod Menu is included)
-- Build: `./gradlew build` → `build/libs/tidbithud-<version>.jar`
+- Build: `./gradlew build` → `build/libs/tidbithud-fabric-mc<Minecraft version>-<mod version>.jar` (a compatibility table, `COMPATIBILITY.md`, is written next to it)
 - Automated screen tests: `./gradlew runClientGameTest` (screenshots go to `build/run/clientGameTest/screenshots/`)
 - README images: `python -I tools/readme/make_images.py` crops and shrinks the screenshots from the test above into `docs/images/` (needs Pillow)
 

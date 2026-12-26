@@ -84,18 +84,22 @@
 
 ## 導入
 
-必要なもの:
+必要なもの（Tidbit HUD 1.0.0）:
 
-- Minecraft 26.4.1
-- [Fabric Loader](https://fabricmc.net/) 0.20.1 以上
-- [Fabric API](https://modrinth.com/mod/fabric-api)
-- [Cloth Config API](https://modrinth.com/mod/cloth-config) 26.4 以上
-- Java 25
-- （任意）[Mod Menu](https://modrinth.com/mod/modmenu): Mod 一覧から設定画面を開けるようになります
+| | 必要な版 | ビルドに使った版 |
+| --- | --- | --- |
+| Minecraft（Java 版） | 26.4.1 | 26.4.1 |
+| [Fabric Loader](https://fabricmc.net/) | 0.20.1 以上 | 0.20.1 |
+| [Fabric API](https://modrinth.com/mod/fabric-api) | Minecraft 26.4.1 用 | 0.170.0+26.4.1 |
+| [Cloth Config API](https://modrinth.com/mod/cloth-config) | 26.4 以上 | 26.4.173 |
+| Java | 25 以上 | 25 |
+| （任意）[Mod Menu](https://modrinth.com/mod/modmenu): Mod 一覧から設定画面を開ける | Minecraft 26.4.1 用 | 22.0.0-rc.2 |
 
-配布用の jar はまだ公開していません。今はソースからビルドして使います（JDK 25 で `./gradlew build` を実行すると、`build/libs/` に `tidbithud-<version>.jar` ができます）。
+Forge・NeoForge には対応していません。
 
-Tidbit HUD の jar（`-sources` の付かないもの）を、上の mod と一緒に `.minecraft/mods` フォルダに入れて起動します。クライアント専用なので、サーバーに入れる必要はありません。
+[Releases](https://github.com/tep3i-dev/Tidbit-HUD/releases) から、遊んでいる Minecraft の版に合う jar をダウンロードします。名前は `tidbithud-fabric-mc<Minecraft の版>-<mod の版>.jar` です（例: `tidbithud-fabric-mc26.4.1-1.0.0.jar`）。
+
+Tidbit HUD の jar を、上の mod と一緒に `.minecraft/mods` フォルダに入れて起動します。クライアント専用なので、サーバーに入れる必要はありません。
 
 設定は `.minecraft/config/tidbithud.json` に保存されます。
 
@@ -104,7 +108,7 @@ Tidbit HUD の jar（`-sources` の付かないもの）を、上の mod と一�
 - 雛形: FabricMC/fabric-example-mod（26.4 ブランチ）
 - JDK 25 でビルドします（`gradle/gradle-daemon-jvm.properties` で Gradle を Java 25 で動かす）
 - 起動: `./gradlew runClient`（Mod Menu も一緒に入る）
-- ビルド: `./gradlew build` → `build/libs/tidbithud-<version>.jar`
+- ビルド: `./gradlew build` → `build/libs/tidbithud-fabric-mc<Minecraft の版>-<mod の版>.jar`（対応バージョンの表 `COMPATIBILITY.md` も同じ場所に出る）
 - 画面の自動テスト: `./gradlew runClientGameTest`（撮影した PNG は `build/run/clientGameTest/screenshots/` に出る。この README の画像もここから作っています）
 - README の画像: 上の撮影のあと `python -I tools/readme/make_images.py` で切り抜き・縮小して `docs/images/` に出す（Pillow が要る）
 
