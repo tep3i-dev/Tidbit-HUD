@@ -1,0 +1,154 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+repositories {
+	mavenCentral()
+	maven {
+		name = 'Shedaniel'
+		url = 'https://maven.shedaniel.me/'
+	}
+	maven {
+		name = 'TerraformersMC'
+		url = 'https://maven.terraformersmc.com/'
+	}
+	// Add repositories to retrieve artifacts from in here.
+	// You should only use this when depending on other mods because
+	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
+	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
+	// for more information about repositories.
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"tidbithud" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+fabricApi {
+	// 画面の自動撮影（./gradlew runClientGameTest）。gametest ソースセットは配布の jar に入らない
+	configureTests {
+		createSourceSet = true
+		modId = "tidbithud-gametest"
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+// client gametest の選択。一覧は src/gametest/resources/fabric.mod.json で、選んだものだけをビルド結果に残す。
+//   ./gradlew runClientGameTest                      全部。main に入れる前はこれを流す
+//   ./gradlew runClientGameTest -Pgametest=Parts,6b   名前で選ぶ（TidbitHud と ScreenshotTest は省ける。大文字小文字は問わない。流れる順は一覧の順）
+def gametestEntrypoint = 'fabric-client-gametest'
+def gametestShortName = { String cls -> cls.substring(cls.lastIndexOf('.') + 1).replaceFirst('^TidbitHud', '').replaceFirst('(Screenshot)?Test$', '') }
+def allGametests = new groovy.json.JsonSlurper().parseText(
+		providers.fileContents(layout.projectDirectory.file('src/gametest/resources/fabric.mod.json')).asText.get()
+).entrypoints[gametestEntrypoint].collect { it.toString() }
+def gametestChoice = providers.gradleProperty('gametest').getOrElse('').trim()
+def selectedGametests = allGametests
+if (gametestChoice) {
+	def wanted = gametestChoice.split(',').collect { gametestShortName(it.trim()).toLowerCase(Locale.ROOT) }.findAll { it }
+	def known = allGametests.collect { gametestShortName(it).toLowerCase(Locale.ROOT) }
+	def unknown = wanted.findAll { !(it in known) }
+	if (unknown || !wanted) {
+		throw new GradleException("-Pgametest に無い名前: ${unknown.join(', ')}（使える名前: ${allGametests.collect(gametestShortName).join(', ')}）")
+	}
+	selectedGametests = allGametests.findAll { gametestShortName(it).toLowerCase(Locale.ROOT) in wanted }
+}
+def selectedGametestNames = selectedGametests.collect(gametestShortName).join(', ')
+def selectedGametestCount = selectedGametests.size()
+
+tasks.named('processGametestResources') {
+	inputs.property 'selectedGametests', selectedGametests
+	doLast {
+		def modJson = new File(it.destinationDir, 'fabric.mod.json')
+		def json = new groovy.json.JsonSlurper().parse(modJson, 'UTF-8')
+		json.entrypoints[gametestEntrypoint] = selectedGametests
+		modJson.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json)), 'UTF-8')
+	}
+}
+
+tasks.named('runClientGameTest') {
+	doFirst {
+		println "client gametest ${selectedGametestCount} 本: ${selectedGametestNames}"
+	}
+}
+
+dependencies {
+	// To change the versions see the gradle.properties file
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+	// Fabric API. This is technically optional, but you probably want it anyway.
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// 設定（AutoConfig）。実行時にも必要
+	implementation "me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}"
+
+	// Mod Menu は入口（ModMenuApi）のコンパイル用。配布の jar の依存には入れない（遊ぶ環境に無くても動く）
+	compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+	// 開発用の起動（runClient など）にだけ Mod Menu を入れ、一覧の歯車から設定画面が開くことを試せるようにする
+	localRuntime "com.terraformersmc:modmenu:${project.modmenu_version}"
+
+	// 純粋な計算（HudMath・HudAnchor）のテスト
+	testImplementation "org.junit.jupiter:junit-jupiter:${project.junit_version}"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+test {
+	useJUnitPlatform()
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
+	// if it is present.
+	// If you remove this line, sources will not be generated.
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from("LICENSE") {
+		rename { "${it}_$projectName"}
+	}
+}
+
+// configure the maven publication
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			from components.java
+		}
+	}
+
+	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
+	repositories {
+		// Add repositories to publish to here.
+		// Notice: This block does NOT have the same function as the block in the top level.
+		// The repositories here will be used for publishing your artifact, not for
+		// retrieving dependencies.
+	}
+}

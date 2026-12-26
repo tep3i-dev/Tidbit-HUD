@@ -1,0 +1,14 @@
+k8x12（8×12 ドット日本語ビットマップフォント、2021-05-05 版）
+Copyright (C) 2015-2021 Num Kadoma
+出典: https://littlelimit.net/k8x12.htm
+
+Tidbit HUD には、k8x12.bdf を tools/font/bdf_to_bitmap_font.py で Minecraft の bitmap フォント
+（font/k8x12.json と textures/font/k8x12_*.png）に変換したものを同梱しています。
+以下は配布物の k8x12.txt の「ライセンス」の項の写しです。
+
+  These fonts are free software.
+  Unlimited permission is granted to use, copy, and distribute them, with or without modification, either commercially or noncommercially.
+  THESE FONTS ARE PROVIDED "AS IS" WITHOUT WARRANTY.
+
+  これらのフォントはフリー（自由な）ソフトウエアです。
+  あらゆる改変の有無に関わらず、また商業的な利用であっても、自由にご利用、複製、再配布することができますが、全て無保証とさせていただきます。
