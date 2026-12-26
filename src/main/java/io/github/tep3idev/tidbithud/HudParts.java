@@ -11,10 +11,11 @@ public final class HudParts {
 	private HudParts() {
 	}
 
-	/** 新しい設定の既定（プリセット「初期状態」）。左上に座標（ネザー換算なし）と日数・時刻を文字だけで。 */
+	/** 新しい設定の既定（プリセット「初期状態」）。左上に座標（ネザー換算なし、X・Y・Z も文字の色）と日数・時刻を文字だけで。 */
 	public static List<HudPart> defaults() {
 		List<HudPart> parts = new ArrayList<>();
-		parts.add(HudPart.of(PartKind.COORDS, HudAnchor.TOP_LEFT, PartLook.TEXT, 100).with(HudPart.OPT_NETHER, HudPart.OFF));
+		parts.add(HudPart.of(PartKind.COORDS, HudAnchor.TOP_LEFT, PartLook.TEXT, 100).with(HudPart.OPT_NETHER, HudPart.OFF)
+				.with(HudPart.OPT_AXIS_COLOR, HudPart.OFF));
 		parts.add(HudPart.of(PartKind.TIME, HudAnchor.TOP_LEFT, PartLook.TEXT, 100));
 		return parts;
 	}

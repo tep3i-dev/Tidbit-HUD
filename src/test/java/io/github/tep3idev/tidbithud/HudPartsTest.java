@@ -25,6 +25,13 @@ class HudPartsTest {
 	private static final Gson GSON = new Gson();
 
 	@Test
+	void 初期状態の座標だけは文字の色のまま_ほかは色分け() {
+		assertFalse(HudParts.defaults().get(0).axisColor());
+		assertTrue(HudParts.cards().get(0).axisColor());
+		assertTrue(HudParts.create(PartKind.COORDS).axisColor());
+	}
+
+	@Test
 	void 既定は座標と時刻を左上に文字だけ() {
 		List<HudPart> parts = HudParts.defaults();
 		assertEquals(List.of(PartKind.COORDS, PartKind.TIME), parts.stream().map(p -> p.kind).toList());
