@@ -50,7 +50,7 @@ import io.github.tep3idev.tidbithud.client.TidbitHudConfig.FontChoice;
 
 /**
  * Tidbit HUD の設定画面（自前の Screen。保存は AutoConfig の ConfigHolder のまま）。
- * 上にタイトルと状態の要約、左にタブ（パーツ / 全体の見た目 / プリセット）、中央に選んだタブの中身（縦にスクロールできる）、
+ * 上にタイトルと状態の要約、左にタブ（パーツ / 全体の設定 / プリセット）、中央に選んだタブの中身（縦にスクロールできる）、
  * 右にプレビュー、下に「初期値に戻す」と「完了」。「パーツ」のタブは、左に一覧（オンオフ・▲▼・追加）、右に選んだパーツの編集
  * （置き場所・微調整・見た目・大きさ・そのパーツの切り替え）。やや狭い画面ではタブを上に移して一覧と編集を並べ、
  * もっと狭い画面ではプレビューも出さず、一覧と編集を縦に並べる。
@@ -161,7 +161,7 @@ public final class TidbitHudConfigScreen extends Screen {
 	private boolean customOpen;
 	/** カスタムの色合いなど。灰色や黒にしてもつまみが動かないように、画面の中で持つ（{@link #hsv} で読む）。 */
 	private HsvColor hsvColor;
-	/** 「全体の見た目」の列の中の、文字の色の見出しの上端と、カスタムの調節の下端。 */
+	/** 「全体の設定」の列の中の、文字の色の見出しの上端と、カスタムの調節の下端。 */
 	private int colorTop;
 	private int colorBottom;
 	/** キーの入力待ちの操作（無ければ null）。 */
@@ -976,7 +976,7 @@ public final class TidbitHudConfigScreen extends Screen {
 		return null;
 	}
 
-	// ---- タブ: 全体の見た目 ----
+	// ---- タブ: 全体の設定 ----
 
 	private static final int[] PALETTE = {0xE8E8E8, 0xE6C35C, 0x8BD17C, 0x7FD6E0, 0xE89B5A, 0xE58FB8};
 	private static final String[] PALETTE_NAMES = {"white", "yellow", "green", "aqua", "orange", "pink"};
@@ -1063,7 +1063,7 @@ public final class TidbitHudConfigScreen extends Screen {
 		buildKeys(c);
 	}
 
-	// ---- タブ: 全体の見た目（キー操作）----
+	// ---- タブ: 全体の設定（キー操作）----
 
 	/** 「HUD の表示切り替え」「設定を開く」の割り当て。名前とボタンが 1 行に入らなければ、名前の下にボタンを置く。 */
 	private void buildKeys(Column c) {
@@ -1148,7 +1148,7 @@ public final class TidbitHudConfigScreen extends Screen {
 		focusAfterInput = keyButtons.get(mapping);
 	}
 
-	// ---- タブ: 全体の見た目（文字の色のカスタム）----
+	// ---- タブ: 全体の設定（文字の色のカスタム）----
 
 	private static boolean inPalette(int rgb) {
 		for (int color : PALETTE) {

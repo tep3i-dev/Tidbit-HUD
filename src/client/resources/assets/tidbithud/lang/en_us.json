@@ -13,7 +13,7 @@
 	"tidbithud.config.preview.sample": "Showing sample values",
 	"tidbithud.config.preview.off": "HUD is hidden",
 	"tidbithud.config.tab.parts": "Parts",
-	"tidbithud.config.tab.look": "Look",
+	"tidbithud.config.tab.look": "General",
 	"tidbithud.config.tab.preset": "Presets",
 	"tidbithud.config.parts.hint": "Parts in the same spot stack top to bottom",
 	"tidbithud.config.parts.add": "+ Add a part",

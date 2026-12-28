@@ -55,11 +55,11 @@ Some parts have extra options:
 - Light level: warn when mobs can spawn
 - FPS: color by frame rate, optionally with one decimal place
 
-### Look
+### General
 
-Settings shared by all parts.
+Settings shared by all parts, plus the key controls.
 
-![Look tab](docs/images/en/config_look.jpg)
+![General tab](docs/images/en/config_look.jpg)
 
 Under "Controls" at the bottom of this tab, you can also change the two keys listed in [Controls](#controls).
 
@@ -87,7 +87,7 @@ Below the eight built-in presets, "My presets" lets you save your current settin
 | H | Toggle the HUD |
 | J | Open the settings screen |
 
-You can rebind them under Options → Controls → Key Binds, in the Tidbit HUD section. You can also change them at the bottom of the Look tab on the settings screen (they are saved to the same game key bindings).
+You can rebind them under Options → Controls → Key Binds, in the Tidbit HUD section. You can also change them at the bottom of the General tab on the settings screen (they are saved to the same game key bindings).
 
 ## Installation
 

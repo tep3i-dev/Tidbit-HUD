@@ -4,8 +4,13 @@
 
 ### ✨ New
 
-- **Change keys in the settings screen** — rebind H / J at the bottom of the Look tab, with a warning when another control uses the same key<br>
-  設定画面でキーを変更 — 「全体の見た目」の一番下で H / J を変えられます。他の操作と同じキーなら赤くお知らせ
+- **Change keys in the settings screen** — rebind H / J at the bottom of the General tab, with a warning when another control uses the same key<br>
+  設定画面でキーを変更 — 「全体の設定」の一番下で H / J を変えられます。他の操作と同じキーなら赤くお知らせ
+
+### 🔧 Improved
+
+- **"Look" tab renamed to "General"** — it now covers controls too<br>
+  「全体の見た目」タブを「全体の設定」に改名 — キー操作もここに入ったため
 
 ## 1.0.0 — 2026-12-27
 

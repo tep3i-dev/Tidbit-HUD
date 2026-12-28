@@ -22,7 +22,7 @@ import io.github.tep3idev.tidbithud.client.TidbitHudConfig;
 import io.github.tep3idev.tidbithud.client.TidbitHudConfigScreen;
 
 /**
- * 「全体の見た目」の「キー操作」（割り当て・Esc で解除・初期値に戻す・重なりの表示）の確認と撮影（10_xx）。
+ * 「全体の設定」の「キー操作」（割り当て・Esc で解除・初期値に戻す・重なりの表示）の確認と撮影（10_xx）。
  * 変えたキーは最後に元へ戻す。
  */
 public class TidbitHudKeyConfigScreenshotTest implements FabricClientGameTest {
@@ -149,7 +149,7 @@ public class TidbitHudKeyConfigScreenshotTest implements FabricClientGameTest {
 		}
 	}
 
-	/** 「全体の見た目」のタブを開いて、一番下の「キー操作」まで送る。 */
+	/** 「全体の設定」のタブを開いて、一番下の「キー操作」まで送る。 */
 	private static void open(ClientGameTestContext context) {
 		ShotSupport.openConfigAtTab(context, 1);
 		ShotSupport.scrollConfig(context, 100000);

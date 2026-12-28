@@ -379,7 +379,7 @@ public class TidbitHud7ScreenshotTest implements FabricClientGameTest {
 		}
 		ShotSupport.restoreGuiScale(context);
 
-		// プレビューに目盛りを出して、設定画面を日英で撮る: コンパス（4 択）・座標（XYZ の色）・全体の見た目
+		// プレビューに目盛りを出して、設定画面を日英で撮る: コンパス（4 択）・座標（XYZ の色）・全体の設定
 		config.parts = new ArrayList<>(List.of(HudPart.of(PartKind.COMPASS, HudAnchor.TOP, PartLook.CARD, 100)
 				.with(HudPart.OPT_DESIGN, CompassDesign.TICKS.name()),
 				HudPart.of(PartKind.COORDS, HudAnchor.TOP_LEFT, PartLook.CARD, 100)));

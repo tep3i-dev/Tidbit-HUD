@@ -13,7 +13,7 @@
 	"tidbithud.config.preview.sample": "見本の値で\u200b表示",
 	"tidbithud.config.preview.off": "HUD は非表示中",
 	"tidbithud.config.tab.parts": "パーツ",
-	"tidbithud.config.tab.look": "全体の見た目",
+	"tidbithud.config.tab.look": "全体の設定",
 	"tidbithud.config.tab.preset": "プリセット",
 	"tidbithud.config.parts.hint": "同じ場所の\u200bパーツは\u200b上から順に\u200b積む",
 	"tidbithud.config.parts.add": "＋ パーツを追加",
