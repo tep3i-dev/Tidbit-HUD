@@ -89,7 +89,7 @@
 
 ## 導入
 
-必要なもの（Tidbit HUD 1.0.0）:
+必要なもの（Tidbit HUD 1.1.0）:
 
 | | 必要な版 | ビルドに使った版 |
 | --- | --- | --- |
@@ -102,7 +102,7 @@
 
 Forge・NeoForge には対応していません。
 
-[CurseForge](https://www.curseforge.com/minecraft/mc-mods/tidbit-hud) か [GitHub Releases](https://github.com/tep3i-dev/Tidbit-HUD/releases) から、遊んでいる Minecraft の版に合う jar をダウンロードします。名前は `tidbithud-fabric-mc<Minecraft の版>-<mod の版>.jar` です（例: `tidbithud-fabric-mc26.4.1-1.0.0.jar`）。
+[CurseForge](https://www.curseforge.com/minecraft/mc-mods/tidbit-hud) か [GitHub Releases](https://github.com/tep3i-dev/Tidbit-HUD/releases) から、遊んでいる Minecraft の版に合う jar をダウンロードします。名前は `tidbithud-fabric-mc<Minecraft の版>-<mod の版>.jar` です（例: `tidbithud-fabric-mc26.4.1-1.1.0.jar`）。
 
 版ごとの変更点は [CHANGELOG.md](CHANGELOG.md) にあります。
 

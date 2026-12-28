@@ -91,7 +91,7 @@ You can rebind them under Options → Controls → Key Binds, in the Tidbit HUD 
 
 ## Installation
 
-Requirements (Tidbit HUD 1.0.0):
+Requirements (Tidbit HUD 1.1.0):
 
 | | Required | Built with |
 | --- | --- | --- |
@@ -104,7 +104,7 @@ Requirements (Tidbit HUD 1.0.0):
 
 Forge and NeoForge are not supported.
 
-Download the jar that matches your Minecraft version from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/tidbit-hud) or [GitHub Releases](https://github.com/tep3i-dev/Tidbit-HUD/releases). Files are named `tidbithud-fabric-mc<Minecraft version>-<mod version>.jar` (for example, `tidbithud-fabric-mc26.4.1-1.0.0.jar`).
+Download the jar that matches your Minecraft version from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/tidbit-hud) or [GitHub Releases](https://github.com/tep3i-dev/Tidbit-HUD/releases). Files are named `tidbithud-fabric-mc<Minecraft version>-<mod version>.jar` (for example, `tidbithud-fabric-mc26.4.1-1.1.0.jar`).
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
