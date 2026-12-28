@@ -99,6 +99,8 @@ Forge・NeoForge には対応していません。
 
 [CurseForge](https://www.curseforge.com/minecraft/mc-mods/tidbit-hud) か [GitHub Releases](https://github.com/tep3i-dev/Tidbit-HUD/releases) から、遊んでいる Minecraft の版に合う jar をダウンロードします。名前は `tidbithud-fabric-mc<Minecraft の版>-<mod の版>.jar` です（例: `tidbithud-fabric-mc26.4.1-1.0.0.jar`）。
 
+版ごとの変更点は [CHANGELOG.md](CHANGELOG.md) にあります。
+
 Tidbit HUD の jar を、上の mod と一緒に `.minecraft/mods` フォルダに入れて起動します。クライアント専用なので、サーバーに入れる必要はありません。
 
 設定は `.minecraft/config/tidbithud.json` に保存されます。

@@ -101,6 +101,8 @@ Forge and NeoForge are not supported.
 
 Download the jar that matches your Minecraft version from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/tidbit-hud) or [GitHub Releases](https://github.com/tep3i-dev/Tidbit-HUD/releases). Files are named `tidbithud-fabric-mc<Minecraft version>-<mod version>.jar` (for example, `tidbithud-fabric-mc26.4.1-1.0.0.jar`).
 
+See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
+
 Put the Tidbit HUD jar into your `.minecraft/mods` folder together with the mods above. Tidbit HUD is client-side only, so servers don't need it.
 
 Settings are saved to `.minecraft/config/tidbithud.json`.
