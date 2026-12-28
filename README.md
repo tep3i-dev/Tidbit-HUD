@@ -4,6 +4,9 @@
 
 座標・向き・バイオーム・時刻・FPS などを、好きな場所に好きな見た目で画面に出せる Minecraft の HUD mod です（Fabric・クライアント専用）。
 
+[![CurseForge](https://img.shields.io/badge/CurseForge-ダウンロード-F16436?logo=curseforge&logoColor=white)](https://www.curseforge.com/minecraft/mc-mods/tidbit-hud)
+[![GitHub Releases](https://img.shields.io/github/v/release/tep3i-dev/Tidbit-HUD?label=GitHub%20Releases)](https://github.com/tep3i-dev/Tidbit-HUD/releases)
+
 ![Tidbit HUD の表示例](docs/images/hero.jpg)
 
 ## できること
@@ -100,6 +103,8 @@
 Forge・NeoForge には対応していません。
 
 [CurseForge](https://www.curseforge.com/minecraft/mc-mods/tidbit-hud) か [GitHub Releases](https://github.com/tep3i-dev/Tidbit-HUD/releases) から、遊んでいる Minecraft の版に合う jar をダウンロードします。名前は `tidbithud-fabric-mc<Minecraft の版>-<mod の版>.jar` です（例: `tidbithud-fabric-mc26.4.1-1.0.0.jar`）。
+
+版ごとの変更点は [CHANGELOG.md](CHANGELOG.md) にあります。
 
 Tidbit HUD の jar を、上の mod と一緒に `.minecraft/mods` フォルダに入れて起動します。クライアント専用なので、サーバーに入れる必要はありません。
 
