@@ -2,7 +2,9 @@ package io.github.tep3idev.tidbithud.client;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.function.BiFunction;
 import java.util.function.BooleanSupplier;
@@ -12,6 +14,9 @@ import java.util.function.IntPredicate;
 import java.util.function.Supplier;
 import java.util.function.ToIntFunction;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -159,6 +164,10 @@ public final class TidbitHudConfigScreen extends Screen {
 	/** 「全体の見た目」の列の中の、文字の色の見出しの上端と、カスタムの調節の下端。 */
 	private int colorTop;
 	private int colorBottom;
+	/** キーの入力待ちの操作（無ければ null）。 */
+	private KeyMapping capturing;
+	/** 「キー操作」の欄の、操作ごとのキーのボタン（割り当てたあとにフォーカスを戻す先）。 */
+	private final Map<KeyMapping, ConfigWidgets.KeyButton> keyButtons = new HashMap<>();
 
 	public TidbitHudConfigScreen(Screen parent) {
 		super(Component.translatable("tidbithud.config.title"));
@@ -270,9 +279,13 @@ public final class TidbitHudConfigScreen extends Screen {
 
 		/** 灰色の説明文（段落）。 */
 		void hint(Component text) {
+			hint(text, ConfigWidgets.MUTED);
+		}
+
+		void hint(Component text, int color) {
 			List<FormattedCharSequence> lines = UiText.wrap(font, text, innerW);
 			int top = cursor;
-			paintAt(top, (g, px, py) -> UiText.drawLines(g, font, lines, px, py, ConfigWidgets.MUTED));
+			paintAt(top, (g, px, py) -> UiText.drawLines(g, font, lines, px, py, color));
 			cursor = top + lines.size() * lh() + 2;
 		}
 
@@ -330,6 +343,8 @@ public final class TidbitHudConfigScreen extends Screen {
 		nudgeColumn = null;
 		armed = null;
 		focusAfterInput = null;
+		capturing = null;
+		keyButtons.clear();
 		layout();
 		addHeader();
 		addTabs();
@@ -444,6 +459,7 @@ public final class TidbitHudConfigScreen extends Screen {
 		if (next == tab) {
 			return;
 		}
+		capturing = null;
 		tab = next;
 		lastTab = next;
 		scrollValues[0] = 0;
@@ -1043,6 +1059,93 @@ public final class TidbitHudConfigScreen extends Screen {
 				null);
 		c.cursor += ConfigWidgets.sliderHeight() + 2;
 		c.hint(Component.translatable("tidbithud.config.look.margin.desc"));
+
+		buildKeys(c);
+	}
+
+	// ---- タブ: 全体の見た目（キー操作）----
+
+	/** 「HUD の表示切り替え」「設定を開く」の割り当て。名前とボタンが 1 行に入らなければ、名前の下にボタンを置く。 */
+	private void buildKeys(Column c) {
+		c.cursor += GAP;
+		c.heading("tidbithud.config.look.keys");
+		c.hint(Component.translatable("tidbithud.config.look.keys.desc"));
+		KeyMapping[] mappings = {TidbitHudKeys.toggleHudKey(), TidbitHudKeys.openConfigKey()};
+		Component reset = Component.translatable("tidbithud.config.look.keys.reset");
+		Component prompt = Component.translatable("tidbithud.config.look.keys.listening");
+		int resetW = UiText.width(font, reset) + 12;
+		int nameW = 0;
+		int keyW = Math.max(64, UiText.width(font, prompt) + 12);
+		for (KeyMapping mapping : mappings) {
+			nameW = Math.max(nameW, UiText.width(font, Component.translatable(mapping.getName())));
+			keyW = Math.max(keyW, UiText.width(font, keyName(mapping)) + 12);
+		}
+		boolean oneLine = nameW + GAP * 2 + keyW + GAP + resetW <= c.innerW;
+		if (!oneLine) {
+			keyW = c.innerW - GAP - resetW;
+		}
+		for (KeyMapping mapping : mappings) {
+			Component name = Component.translatable(mapping.getName());
+			List<String> others = conflicts(mapping);
+			if (oneLine) {
+				c.paintAt(c.cursor, (g, px, py) -> UiText.draw(g, font, name, px, py + UiText.centerTop(H),
+						ConfigWidgets.TEXT, false));
+			} else {
+				c.hint(name, ConfigWidgets.TEXT);
+			}
+			ConfigWidgets.KeyButton button = c.place(new ConfigWidgets.KeyButton(keyW,
+					Component.translatable("tidbithud.config.look.keys.narration", name, keyName(mapping)),
+					keyName(mapping), prompt, !others.isEmpty(), () -> capturing == mapping,
+					() -> capturing = mapping), c.innerW - resetW - GAP - keyW, c.cursor, null);
+			keyButtons.put(mapping, button);
+			c.place(new ConfigWidgets.Choice(resetW, H, reset, () -> false,
+					() -> assignKey(mapping, mapping.getDefaultKey())).dimWhenInactive(), c.innerW - resetW, c.cursor,
+					() -> !mapping.isDefault());
+			c.cursor += H + 2;
+			if (!others.isEmpty()) {
+				c.hint(Component.translatable("tidbithud.config.look.keys.conflict",
+						String.join(I18n.get("tidbithud.config.look.keys.conflict.sep"), others)), ConfigWidgets.ERROR);
+			}
+			c.cursor += 2;
+		}
+		if (TidbitHudKeys.openConfigKey().isUnbound()) {
+			c.hint(Component.translatable("tidbithud.config.look.keys.open_unbound"), ConfigWidgets.WARN);
+		}
+	}
+
+	private static Component keyName(KeyMapping mapping) {
+		return mapping.isUnbound() ? Component.translatable("tidbithud.config.look.keys.unbound")
+				: mapping.getTranslatedKeyMessage();
+	}
+
+	/**
+	 * 同じキーを使っているほかの操作の名前。割り当てなしは重なりにしない。初期値どうしで重なるデバッグの操作
+	 * （H は F3 + H にも使われる）は、標準のキー割り当て画面と同じく除く。
+	 */
+	private List<String> conflicts(KeyMapping mapping) {
+		List<String> names = new ArrayList<>();
+		if (mapping.isUnbound()) {
+			return names;
+		}
+		for (KeyMapping other : minecraft.options.keyMappings) {
+			if (other != mapping && mapping.same(other) && !(mapping.isDefault() && other.isDefault()
+					&& other.getCategory() == KeyMapping.Category.DEBUG)) {
+				names.add(I18n.get(other.getName()));
+			}
+		}
+		return names;
+	}
+
+	/** 標準のキー割り当て画面と同じく、割り当てて対応表を作り直し、options.txt に保存する。 */
+	private void assignKey(KeyMapping mapping, InputConstants.Key key) {
+		mapping.setKey(key);
+		KeyMapping.resetMapping();
+		minecraft.options.save();
+		// 重なりの表示の行が増減するので、並べ直す（スクロール位置とフォーカスは保つ）
+		int scroll = scrollValues[0];
+		rebuildWidgets();
+		columns.get(0).scrollTo(scroll);
+		focusAfterInput = keyButtons.get(mapping);
 	}
 
 	// ---- タブ: 全体の見た目（文字の色のカスタム）----
@@ -1373,6 +1476,12 @@ public final class TidbitHudConfigScreen extends Screen {
 	/** 値・名前・色の欄の外を押したら、先に入力を確定してから、押された部品の操作をする。 */
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+		// 入力待ちなら、どこを押しても、そのマウスボタンを割り当てるだけ
+		if (capturing != null) {
+			assignKey(capturing, InputConstants.Type.MOUSE.getOrCreate(event.button()));
+			moveRequestedFocus();
+			return true;
+		}
 		GuiEventListener target = getChildAt(event.x(), event.y()).orElse(null);
 		if (target != armed) {
 			disarm();
@@ -1394,9 +1503,25 @@ public final class TidbitHudConfigScreen extends Screen {
 		return handled;
 	}
 
-	/** 値・名前・色の入力中の Esc は、入力の取り消しだけ（画面は閉じない）。 */
+	/** 値・名前・色の入力中の Esc は、入力の取り消しだけ（画面は閉じない）。キーの入力待ちの Esc は割り当てなし。 */
 	@Override
 	public boolean keyPressed(KeyEvent event) {
+		if (capturing != null) {
+			// 入力待ちを始めた Enter の押しっぱなしは拾わない
+			if (!event.repeat()) {
+				InputConstants.Key key = event.isEscape() ? InputConstants.UNKNOWN : InputConstants.getKey(event);
+				if (event.isEscape() || !key.equals(InputConstants.UNKNOWN)) {
+					assignKey(capturing, key);
+					moveRequestedFocus();
+				}
+			}
+			return true;
+		}
+		// 割り当てたキーを押したままでも、入力待ちに戻ったり画面が閉じたりしない
+		if (event.repeat() && (event.isSelection() || event.isEscape())
+				&& getFocused() instanceof ConfigWidgets.KeyButton) {
+			return true;
+		}
 		if (event.isEscape() && getFocused() instanceof ConfigWidgets.NudgeValue value && value.isEditing()) {
 			value.cancel();
 			return true;
@@ -1661,6 +1786,7 @@ public final class TidbitHudConfigScreen extends Screen {
 
 	@Override
 	public void onClose() {
+		capturing = null;
 		// 入力中の値を確定する
 		setFocused(null);
 		save();
@@ -1669,6 +1795,7 @@ public final class TidbitHudConfigScreen extends Screen {
 
 	@Override
 	public void removed() {
+		capturing = null;
 		setFocused(null);
 		save();
 	}

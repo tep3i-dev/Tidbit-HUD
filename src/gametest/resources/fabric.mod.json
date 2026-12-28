@@ -12,6 +12,7 @@
 			"io.github.tep3idev.tidbithud.gametest.TidbitHud7ScreenshotTest",
 			"io.github.tep3idev.tidbithud.gametest.TidbitHudPresetScreenshotTest",
 			"io.github.tep3idev.tidbithud.gametest.TidbitHudColorScreenshotTest",
+			"io.github.tep3idev.tidbithud.gametest.TidbitHudKeyConfigScreenshotTest",
 			"io.github.tep3idev.tidbithud.gametest.TidbitHudReadmeScreenshotTest"
 		]
 	},

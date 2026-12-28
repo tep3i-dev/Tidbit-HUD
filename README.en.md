@@ -58,6 +58,8 @@ Settings shared by all parts.
 
 ![Look tab](docs/images/en/config_look.jpg)
 
+Under "Controls" at the bottom of this tab, you can also change the two keys listed in [Controls](#controls).
+
 - Font: PixelMplus 10 / k8x12 Gothic / vanilla Minecraft (only Japanese text changes; Latin letters and digits stay vanilla)
 - Text color: white, yellow, green, aqua, orange, pink, or custom (pick any color with the hue / saturation / brightness sliders or by typing `#RRGGBB`; the last custom color is remembered)
 - Monochrome: turns every HUD color gray, including text, badges, icons and compass marks (panel opacity is unchanged)
@@ -82,7 +84,7 @@ Below the eight built-in presets, "My presets" lets you save your current settin
 | H | Toggle the HUD |
 | J | Open the settings screen |
 
-You can rebind them under Options → Controls → Key Binds, in the Tidbit HUD section.
+You can rebind them under Options → Controls → Key Binds, in the Tidbit HUD section. You can also change them at the bottom of the Look tab on the settings screen (they are saved to the same game key bindings).
 
 ## Installation
 

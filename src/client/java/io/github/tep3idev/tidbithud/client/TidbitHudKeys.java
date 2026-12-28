@@ -26,6 +26,14 @@ public final class TidbitHudKeys {
 		ClientTickEvents.END_CLIENT_TICK.register(TidbitHudKeys::onTick);
 	}
 
+	static KeyMapping toggleHudKey() {
+		return toggleHud;
+	}
+
+	static KeyMapping openConfigKey() {
+		return openConfig;
+	}
+
 	private static void onTick(Minecraft mc) {
 		while (toggleHud.consumeClick()) {
 			TidbitHudConfig.toggleEnabled();

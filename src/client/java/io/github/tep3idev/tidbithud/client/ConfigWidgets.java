@@ -54,6 +54,8 @@ final class ConfigWidgets {
 	static final int KNOB_LIT = 0xFF5B93C4;
 	static final int ON = 0xFF4E9F6A;
 	static final int WARN = 0xFFE89B5A;
+	/** 重なっているキーの表示（縁と文字）。 */
+	static final int ERROR = 0xFFFF6B6B;
 	static final int BG = 0xFF1E222B;
 	static final int BG_HOVER = 0xFF2B313D;
 	static final int BG_SELECTED = 0xFF21405F;
@@ -220,6 +222,44 @@ final class ConfigWidgets {
 			Font font = font();
 			label(g, font, getMessage(), getX() + 4, getY() + UiText.centerTop(getHeight()), getWidth() - 8,
 					dim ? DISABLED : danger ? HudRows.COLOR_BADGE : sel ? TEXT : TEXT_IDLE, true);
+		}
+	}
+
+	/**
+	 * キー割り当てのボタン。押すと入力待ちになる（割り当ては画面側）。ほかの操作と重なっているときは赤くする。
+	 * 読み上げの名前（message）には操作の名前も入れ、ボタンに描くのはキーの名前だけ。
+	 */
+	static final class KeyButton extends Base {
+		private final Component keyName;
+		private final Component prompt;
+		private final BooleanSupplier listening;
+		private final boolean conflict;
+
+		KeyButton(int width, Component narration, Component keyName, Component prompt, boolean conflict,
+				BooleanSupplier listening, Runnable action) {
+			super(width, ConfigWidgets.HEIGHT, narration, action);
+			this.keyName = keyName;
+			this.prompt = prompt;
+			this.conflict = conflict;
+			this.listening = listening;
+		}
+
+		/** 入力待ちの間は、キーを画面に渡してもらう（ゲームの共通のキーに先に取られないように）。 */
+		@Override
+		public boolean capturesInput() {
+			return listening.getAsBoolean();
+		}
+
+		@Override
+		protected void extractContents(GuiGraphicsExtractor g) {
+			boolean waiting = listening.getAsBoolean();
+			frame(g, waiting ? BG_SELECTED : (isHighlighted() ? BG_HOVER : BG), waiting ? ACCENT : BORDER);
+			if (conflict && !waiting) {
+				// frame は、ホバー中の縁を白にするので描き直す
+				g.outline(getX(), getY(), getWidth(), getHeight(), ERROR);
+			}
+			label(g, font(), waiting ? prompt : keyName, getX() + 4, getY() + UiText.centerTop(getHeight()),
+					getWidth() - 8, waiting ? TEXT : conflict ? ERROR : TEXT_IDLE, true);
 		}
 	}
 
