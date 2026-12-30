@@ -3,7 +3,7 @@
 	"id": "tidbithud",
 	"version": "${version}",
 	"name": "Tidbit HUD",
-	"description": "座標・向き・バイオーム・時刻・FPS などを画面に表示する HUD mod",
+	"description": "Customizable HUD that shows coordinates, facing, biome, time, FPS and more / 座標・向き・バイオーム・時刻・FPS などを画面に表示する HUD mod",
 	"authors": [
 		"tep3i-dev"
 	],

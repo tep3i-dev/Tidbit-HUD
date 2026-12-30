@@ -1,149 +1,151 @@
 # Tidbit HUD
 
-[English](README.en.md) | 日本語
+English | [日本語](README.ja.md)
 
-座標・向き・バイオーム・時刻・FPS などを、好きな場所に好きな見た目で画面に出せる Minecraft の HUD mod です（Fabric・クライアント専用）。
+A Minecraft HUD mod (Fabric, client-side) that shows coordinates, facing, biome, time, FPS and more, wherever you like and in the style you like.
 
-[![CurseForge](https://img.shields.io/badge/CurseForge-ダウンロード-F16436?logo=curseforge&logoColor=white)](https://www.curseforge.com/minecraft/mc-mods/tidbit-hud)
+[![CurseForge](https://img.shields.io/badge/CurseForge-Download-F16436?logo=curseforge&logoColor=white)](https://www.curseforge.com/minecraft/mc-mods/tidbit-hud)
 [![GitHub Releases](https://img.shields.io/github/v/release/tep3i-dev/Tidbit-HUD?label=GitHub%20Releases)](https://github.com/tep3i-dev/Tidbit-HUD/releases)
 
-![Tidbit HUD の表示例](docs/images/hero.jpg)
+![Tidbit HUD in action](docs/images/en/hero.jpg)
 
-## できること
+> Tidbit HUD is fully translated into English and follows your game language.
 
-- **必要な情報だけを選んで表示**: 座標・向き・バイオーム・日数と時刻・日の出と日没・リアル時刻・明るさ・FPS・コンパスの 9 種類。複数をひとつの枠に「まとめ」ることもできます。
-- **置き場所を自由に**: 画面の四隅・上下左右・ホットバーの上から選び、そこから少しずつずらして微調整もできます。微調整の値は押して数値で打ち込めて、「0 に戻す」で元の位置に戻せます。
-- **見た目を選べる**: 板つきの「カード」、すっきりした「文字だけ」、横に並べる「1 行」。大きさや文字の色、縁取り、板の濃さも変えられます。
-- **日本語が読みやすい**: 日本語はドットフォント PixelMplus 10 で表示します（字間の詰まったゴシック体の k8x12 や、Minecraft 標準のフォントにも切り替えられます）。
-- **プリセットですぐ始められる**: 遊び方に合わせた 8 種類の組み合わせを、押すだけで適用できます。
-- **設定はゲームの中で**: プレビューを見ながら、その場で変えられます。
+## Features
 
-## プリセット
+- **Show only what you need**: nine parts — coordinates, facing, biome, day and time, sunrise / sunset, real time, light level, FPS and a compass. You can also combine several into one "group".
+- **Put them anywhere**: any corner or edge of the screen, or right above the hotbar, with fine-tuning offsets. Click an offset value to type a number, or press "Reset to 0" to clear it.
+- **Pick a style**: "card" with a background panel, clean "text only", or a single "line". Size, text color, outline and panel opacity are adjustable too.
+- **Easy-to-read Japanese**: Japanese text uses the bundled pixel font PixelMplus 10 (you can also switch to k8x12, a tightly spaced gothic pixel font, or back to the vanilla Minecraft font).
+- **Presets to get started**: eight ready-made layouts for different play styles, applied with one click.
+- **Configure in-game**: every change shows up instantly in a live preview.
 
-設定画面の「プリセット」タブで押すと、パーツの組み合わせが丸ごと置き換わります（文字だけ・1 行に敷いた板はオフになり、文字の色やフォントはそのままです）。あとから 1 つずつ直せます。直した設定は[自分のプリセット](#プリセット-1)として保存できます。
+## Presets
 
-| プリセット | 内容 |
+Click a preset on the Presets tab to replace all parts at once (the plate behind text-only and one-line parts is turned off; text color and font stay as they are). You can fine-tune each part afterwards, and save the result as [your own preset](#presets-1).
+
+| Preset | What it shows |
 | --- | --- |
-| 初期状態 | 左上に座標と時刻を文字だけで（入れた直後と同じ）<br>![初期状態](docs/images/preset_default.jpg) |
-| 別カード | 左上に座標・向き・バイオーム、右上に時刻と日の出・日没<br>![別カード](docs/images/preset_cards.jpg) |
-| ホットバー | ホットバーの上に座標と時刻を 1 行で<br>![ホットバー](docs/images/preset_subtle.jpg) |
-| フィールド探索 | 右下に時刻・日没・方角・座標・バイオーム<br>![フィールド探索](docs/images/preset_field.jpg) |
-| 時計 | 左上に時刻を大きく（ゲーム内時刻が既定。リアル時刻にも変えられる）<br>![時計](docs/images/preset_slowlife.jpg) |
-| コンパス | 上にコンパス、左上に座標<br>![コンパス](docs/images/preset_compass.jpg) |
-| 湧きつぶし・明るさ確認 | 座標と XZ の方角、上に明るさ（敵が湧く明るさなら赤く知らせる）<br>![湧きつぶし・明るさ確認](docs/images/preset_build.jpg) |
-| ヘッダー | 1 行の情報帯、右上に FPS<br>![ヘッダー](docs/images/preset_stream.jpg) |
+| Default | Coordinates and time, text only, top left (same as a fresh install)<br>![Default](docs/images/en/preset_default.jpg) |
+| Separate cards | Coordinates, facing and biome top left; time and sunrise/sunset top right<br>![Separate cards](docs/images/en/preset_cards.jpg) |
+| Hotbar | Coordinates and time in one line above the hotbar<br>![Hotbar](docs/images/en/preset_subtle.jpg) |
+| Field exploring | Time, sunset, facing, coordinates and biome bottom right<br>![Field exploring](docs/images/en/preset_field.jpg) |
+| Clock | A big clock top left (in-game time by default; real time optional)<br>![Clock](docs/images/en/preset_slowlife.jpg) |
+| Compass | Compass on top, coordinates top left<br>![Compass](docs/images/en/preset_compass.jpg) |
+| Spawn proofing & light | Coordinates and XZ directions, light level on top (turns red where mobs can spawn)<br>![Spawn proofing & light](docs/images/en/preset_build.jpg) |
+| Header | One info line, FPS top right<br>![Header](docs/images/en/preset_stream.jpg) |
 
-## 設定画面
+## Settings screen
 
-**J** キーで開きます。Mod Menu を入れていれば、Mod 一覧の Tidbit HUD の歯車からも開けます。右側のプレビューに、変えた結果がすぐ映ります。
+Press **J** to open it. With Mod Menu installed, you can also open it from the gear button next to Tidbit HUD in the mod list. The preview on the right reflects every change right away.
 
-### パーツ
+### Parts
 
-表示するパーツを選び、1 つずつ置き場所・見た目・大きさを決めます。同じ場所に置いたパーツは、一覧の上から順に積み重なります。
+Choose which parts to show, and set the position, style and size of each one. Parts placed in the same spot stack from the top of the list down.
 
-![パーツのタブ](docs/images/config_parts.jpg)
+![Parts tab](docs/images/en/config_parts.jpg)
 
-パーツごとに、次のような細かい設定もあります。
+Some parts have extra options:
 
-- 座標: ネザー換算を添える（オーバーワールドではネザーでの座標、ネザーではオーバーワールドでの座標）。X・Y・Z の文字は、赤・緑・青の色分けか、文字の色のままかを選べる
-- 向き・コンパス: 方角を日本語・英語・XZ で表記（選ばなければゲームの言語に合わせ、日本語以外では英語）。コンパスのデザインはシンプル・目盛り・ライン・方位磁針から選ぶ
-- 方位磁針: 見た目はリング（透ける輪と針）・フラット（平らな塗りのアイコン風）・文字盤（白い盤が N・E・S・W の文字ごと回る）の 3 種。横の方角の文字は消せる
-- バイオーム: ゲームの言語での名前・英語名・コード名
-- 日数と時刻: 両方・日数だけ・時刻だけ
-- 明るさ: 敵が湧く明るさのときに知らせる
-- FPS: 速さに応じて色分けする。小数点 1 位までの表示に切り替えられる
+- Coordinates: add the converted Nether coordinates (Nether coordinates in the Overworld, Overworld coordinates in the Nether). The X, Y, Z labels can be red / green / blue or use the text color
+- Facing / compass: directions in Japanese, English or XZ (until you choose one, they follow your game language: Japanese for Japanese, English otherwise). The compass comes in several designs (simple, ticks, line, needle)
+- Needle compass: three styles, Ring (a see-through ring and needle), Flat (a flat-colored icon) and Dial (a white card with N, E, S, W that turns as a whole). The direction name beside it can be turned off
+- Biome: name in your game language, English name or code name
+- Day and time: both, day only or time only
+- Light level: warn when mobs can spawn
+- FPS: color by frame rate, optionally with one decimal place
 
-### 全体の設定
+### General
 
-すべてのパーツに共通する見た目と、キー操作を決めます。
+Settings shared by all parts, plus the key controls.
 
-![全体の設定のタブ](docs/images/config_look.jpg)
+![General tab](docs/images/en/config_look.jpg)
 
-タブの一番下の「キー操作」では、下の[キー操作](#キー操作)の 2 つのキーも変えられます。
+Under "Controls" at the bottom of this tab, you can also change the two keys listed in [Controls](#controls).
 
-- フォント: PixelMplus 10 / k8x12 ゴシック / Minecraft 標準（英数字は Minecraft のまま、日本語だけ変わる）
-- 文字の色: 白・黄・緑・水色・橙・桃と、カスタム（色合い・鮮やかさ・明るさのスライダーか、`#RRGGBB` の入力で好きな色にできる。最後に作った色は覚えている）
-- モノクロ: 文字・バッジ・アイコン・コンパスの印など、HUD の色をすべて灰色にする（板の濃さはそのまま）
-- 文字の縁取り・影: 細い縁・太い縁・影・なし
-- 板の濃さ、画面の端からの距離
+- Font: PixelMplus 10 / k8x12 Gothic / vanilla Minecraft (only Japanese text changes; Latin letters and digits stay vanilla)
+- Text color: white, yellow, green, aqua, orange, pink, or custom (pick any color with the hue / saturation / brightness sliders or by typing `#RRGGBB`; the last custom color is remembered)
+- Monochrome: turns every HUD color gray, including text, badges, icons and compass marks (panel opacity is unchanged)
+- Text outline / shadow: thin outline, thick outline, shadow, none
+- Panel opacity and distance from the screen edge
 
-### プリセット
+### Presets
 
-![プリセットのタブ](docs/images/config_presets.jpg)
+![Presets tab](docs/images/en/config_presets.jpg)
 
-組み込みの 8 つの下の「自分のプリセット」で、今の設定を保存して、いつでも戻せます。
+Below the eight built-in presets, "My presets" lets you save your current settings and go back to them any time.
 
-- 保存する中身: パーツの一覧（オフのパーツも）、文字の色・フォント・縁取り・モノクロ・板・端からの距離、時計で大きく出す時刻。HUD 全体の表示/非表示は含みません
-- 押すと適用します。上書き・名前の変更・書き出し・削除ができます（上書きと削除は 2 回押し）
-- 「書き出し」はプリセットを文字（JSON）としてクリップボードにコピーします。もらった文字は「コピーした文字から読み込む」で一覧に足せます（足すだけで、適用はしません）
-- ファイルは `config/tidbithud-presets/` に 1 つずつあります（「フォルダを開く」で開けます）。このフォルダに置いたファイルは、次に設定画面を開くと一覧に出ます
+- What is saved: the part list (including parts that are off), text color, font, outline, monochrome, panel, distance from the screen edge and the big clock choice. Whether the whole HUD is shown is not included
+- Click a preset to apply it. You can also overwrite, rename, export or delete it (overwrite and delete ask for a second click)
+- "Export" copies the preset to the clipboard as text (JSON). Add text you received with "Import from clipboard" (it is added to the list, not applied)
+- Each preset is a file in `config/tidbithud-presets/` ("Open folder" takes you there). Files you put in that folder show up the next time you open the settings screen
 
-## キー操作
+## Controls
 
-| キー | 動作 |
+| Key | Action |
 | --- | --- |
-| H | HUD の表示・非表示を切り替える |
-| J | 設定画面を開く |
+| H | Toggle the HUD |
+| J | Open the settings screen |
 
-キーはゲームの「設定 → 操作設定 → キー割り当て」の Tidbit HUD の欄で変えられます。設定画面の「全体の設定」の一番下でも変えられます（保存先はゲームのキー割り当てと同じです）。
+You can rebind them under Options → Controls → Key Binds, in the Tidbit HUD section. You can also change them at the bottom of the General tab on the settings screen (they are saved to the same game key bindings).
 
-## 導入
+## Installation
 
-必要なもの（Tidbit HUD 1.1.0）:
+Requirements (Tidbit HUD 1.1.0):
 
-| | 必要な版 | ビルドに使った版 |
+| | Required | Built with |
 | --- | --- | --- |
-| Minecraft（Java 版） | 26.4.1 | 26.4.1 |
-| [Fabric Loader](https://fabricmc.net/) | 0.20.1 以上 | 0.20.1 |
-| [Fabric API](https://modrinth.com/mod/fabric-api) | Minecraft 26.4.1 用 | 0.170.0+26.4.1 |
-| [Cloth Config API](https://modrinth.com/mod/cloth-config) | 26.4 以上 | 26.4.173 |
-| Java | 25 以上 | 25 |
-| （任意）[Mod Menu](https://modrinth.com/mod/modmenu): Mod 一覧から設定画面を開ける | Minecraft 26.4.1 用 | 22.0.0-rc.2 |
+| Minecraft (Java Edition) | 26.4.1 | 26.4.1 |
+| [Fabric Loader](https://fabricmc.net/) | 0.20.1 or newer | 0.20.1 |
+| [Fabric API](https://modrinth.com/mod/fabric-api) | for Minecraft 26.4.1 | 0.170.0+26.4.1 |
+| [Cloth Config API](https://modrinth.com/mod/cloth-config) | 26.4 or newer | 26.4.173 |
+| Java | 25 or newer | 25 |
+| (Optional) [Mod Menu](https://modrinth.com/mod/modmenu), to open the settings from the mod list | for Minecraft 26.4.1 | 22.0.0-rc.2 |
 
-Forge・NeoForge には対応していません。
+Forge and NeoForge are not supported.
 
-[CurseForge](https://www.curseforge.com/minecraft/mc-mods/tidbit-hud) か [GitHub Releases](https://github.com/tep3i-dev/Tidbit-HUD/releases) から、遊んでいる Minecraft の版に合う jar をダウンロードします。名前は `tidbithud-fabric-mc<Minecraft の版>-<mod の版>.jar` です（例: `tidbithud-fabric-mc26.4.1-1.1.0.jar`）。
+Download the jar that matches your Minecraft version from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/tidbit-hud) or [GitHub Releases](https://github.com/tep3i-dev/Tidbit-HUD/releases). Files are named `tidbithud-fabric-mc<Minecraft version>-<mod version>.jar` (for example, `tidbithud-fabric-mc26.4.1-1.1.0.jar`).
 
-版ごとの変更点は [CHANGELOG.md](CHANGELOG.md) にあります。
+See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
-Tidbit HUD の jar を、上の mod と一緒に `.minecraft/mods` フォルダに入れて起動します。クライアント専用なので、サーバーに入れる必要はありません。
+Put the Tidbit HUD jar into your `.minecraft/mods` folder together with the mods above. Tidbit HUD is client-side only, so servers don't need it.
 
-設定は `.minecraft/config/tidbithud.json` に保存されます。
+Settings are saved to `.minecraft/config/tidbithud.json`.
 
-## 開発者向け
+## For developers
 
-- 雛形: FabricMC/fabric-example-mod（26.4 ブランチ）
-- JDK 25 でビルドします（`gradle/gradle-daemon-jvm.properties` で Gradle を Java 25 で動かす）
-- 起動: `./gradlew runClient`（Mod Menu も一緒に入る）
-- ビルド: `./gradlew build` → `build/libs/tidbithud-fabric-mc<Minecraft の版>-<mod の版>.jar`（対応バージョンの表 `COMPATIBILITY.md` も同じ場所に出る）
-- 画面の自動テスト: `./gradlew runClientGameTest`（撮影した PNG は `build/run/clientGameTest/screenshots/` に出る。この README の画像もここから作っています）
-- README の画像: 上の撮影のあと `python -I tools/readme/make_images.py` で切り抜き・縮小して `docs/images/` に出す（Pillow が要る）
+- Based on FabricMC/fabric-example-mod (26.4 branch)
+- Builds with JDK 25 (`gradle/gradle-daemon-jvm.properties` runs Gradle on Java 25)
+- Run: `./gradlew runClient` (Mod Menu is included)
+- Build: `./gradlew build` → `build/libs/tidbithud-fabric-mc<Minecraft version>-<mod version>.jar` (a compatibility table, `COMPATIBILITY.md`, is written next to it)
+- Automated screen tests: `./gradlew runClientGameTest` (screenshots go to `build/run/clientGameTest/screenshots/`)
+- README images: `python -I tools/readme/make_images.py` crops and shrinks the screenshots from the test above into `docs/images/` (needs Pillow)
 
-### フォントの変換
+### Converting the font
 
-同梱の PixelMplus 10 は、配布元の TTF から次のコマンドで作っています。TTF は配布元から入手してパスを渡します。生成物は `src/client/resources/assets/tidbithud/` の `font/` と `textures/font/` に出ます。
+The bundled PixelMplus 10 is generated from the original TTF with the command below. Get the TTF from its distributor and pass its path. Output goes to `font/` and `textures/font/` under `src/client/resources/assets/tidbithud/`.
 
 ```
 python -I tools/font/bdf_to_bitmap_font.py <font.ttf> pmplus10 --ttf-size 10 --charset-from <k8x12.bdf>
 ```
 
-同梱の k8x12 は、配布元の BDF（k8x12_bdf_2021-05-05.zip の k8x12.bdf）から次のコマンドで作っています。
+The bundled k8x12 is generated from the original BDF (k8x12.bdf in k8x12_bdf_2021-05-05.zip) with:
 
 ```
 python -I tools/font/bdf_to_bitmap_font.py <k8x12.bdf> k8x12
 ```
 
-## ♡ 応援する
+## ♡ Support
 
-Tidbit HUD は無料で使えるオープンソースの mod です。気に入ったら、応援してもらえるとうれしいです。
-応援の有無で、使える機能は変わりません。
+Tidbit HUD is free and open source. If you like it, you can support it here.
+Every feature is available to everyone, whether or not you support it.
 
-- **GitHub Sponsors**：… 準備中
+- **GitHub Sponsors**: … coming soon
 
-## ライセンス
+## License
 
-- この mod のコードと画像: MIT License（[LICENSE](LICENSE)。Copyright (c) 2026 tep3i-dev）
-- 非公式の mod です。Mojang・Microsoft の公式製品ではなく、承認も提携も受けていません
-- スクリーンショットに写っている Minecraft のテクスチャなどの素材は、MIT License の対象外です（権利は Mojang・Microsoft にあります）
-- 同梱のフォント PixelMplus 10（`src/client/resources/assets/tidbithud/font/` と `textures/font/` の生成物）: M+ FONT LICENSE。MIT ではなく、フォントのライセンスに従います。ライセンス文は `src/client/resources/assets/tidbithud/font/license_pixelmplus_*.txt` にあります。出典: http://itouhiro.hatenablog.com/entry/20130602/font
-- 同梱のフォント k8x12（Copyright (C) 2015-2021 Num Kadoma）: フリーソフトウェア（改変の有無・商用か否かを問わず自由に利用・複製・再配布できる。無保証）。ライセンス文は `src/client/resources/assets/tidbithud/font/license_k8x12.txt` にあります。出典: https://littlelimit.net/k8x12.htm
+- Code and images of this mod: MIT License ([LICENSE](LICENSE), Copyright (c) 2026 tep3i-dev)
+- This is an unofficial mod. It is not an official Minecraft product, and it is not approved by or associated with Mojang or Microsoft
+- Minecraft assets (textures, etc.) that appear in the screenshots are not covered by the MIT License; they belong to Mojang and Microsoft
+- The bundled font PixelMplus 10 (generated files under `src/client/resources/assets/tidbithud/font/` and `textures/font/`): M+ FONT LICENSE, not MIT. The license text is in `src/client/resources/assets/tidbithud/font/license_pixelmplus_*.txt`. Source: http://itouhiro.hatenablog.com/entry/20130602/font
+- The bundled font k8x12 (Copyright (C) 2015-2021 Num Kadoma): free software (unlimited permission to use, copy and distribute, with or without modification, commercially or not; no warranty). The license text is in `src/client/resources/assets/tidbithud/font/license_k8x12.txt`. Source: https://littlelimit.net/k8x12.htm
