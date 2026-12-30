@@ -1,11 +1,11 @@
 # Tidbit HUD
 
+[![CurseForge](https://img.shields.io/badge/CurseForge-Download-F16436?logo=curseforge&logoColor=white)](https://www.curseforge.com/minecraft/mc-mods/tidbit-hud)
+[![GitHub Releases](https://img.shields.io/github/v/release/tep3i-dev/Tidbit-HUD?label=GitHub%20Releases)](https://github.com/tep3i-dev/Tidbit-HUD/releases)
+
 English | [日本語](README.ja.md)
 
 A Minecraft HUD mod (Fabric, client-side) that shows coordinates, facing, biome, time, FPS and more, wherever you like and in the style you like.
-
-[![CurseForge](https://img.shields.io/badge/CurseForge-Download-F16436?logo=curseforge&logoColor=white)](https://www.curseforge.com/minecraft/mc-mods/tidbit-hud)
-[![GitHub Releases](https://img.shields.io/github/v/release/tep3i-dev/Tidbit-HUD?label=GitHub%20Releases)](https://github.com/tep3i-dev/Tidbit-HUD/releases)
 
 ![Tidbit HUD in action](docs/images/en/hero.jpg)
 
